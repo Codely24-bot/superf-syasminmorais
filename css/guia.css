@@ -1,0 +1,20 @@
+/* Botão-guia do hero: mostra que a página continua e desce sozinho ao ser tocado */
+.guia{position:absolute;left:50%;bottom:24px;translate:-50% 0;z-index:5;isolation:isolate}
+.guia .btn{font-size:1.125rem;--btn-base:var(--magenta);--btn-ciano:var(--claro);--btn-azul:var(--magenta);--btn-aura:var(--rosa-aura);--btn-miolo-1:var(--rosa-claro);--btn-miolo-2:var(--magenta);--btn-reflexo-1:var(--rosa-luz);--btn-reflexo-2:var(--rosa-luz-2)}
+.guia .btn__inner{display:flex;align-items:center;gap:10px;color:var(--noite)}
+.guia svg{width:20px;height:20px;flex:none;animation:guia-seta 1.4s var(--curva) infinite}
+.guia::before{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:0 0 0 2px var(--magenta);z-index:-1;animation:guia-pulso 2s ease-out infinite;pointer-events:none}
+.guia.fim-hero .btn{font-size:1rem}.guia.fim-hero .btn__inner{padding:9px 18px}
+.guia.fim-hero{bottom:14px}
+@keyframes guia-seta{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+@keyframes guia-pulso{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.12,1.45);opacity:0}}
+/* Abre espaço para o botão no fim do mergulho */
+.chega{bottom:max(72px,7cqh)}.chega.titulo{bottom:calc(max(72px,7cqh) + 134px)}
+@container (max-aspect-ratio:5/4){
+  .guia{bottom:20px;width:max-content}
+  .medidor{bottom:88px}
+  .chega{bottom:160px}.chega.titulo{bottom:272px}
+}
+@container (max-aspect-ratio:5/4) and (max-height:700px){.medidor{bottom:80px}.chega{bottom:146px}.chega.titulo{bottom:252px}}
+@media(prefers-reduced-motion:reduce){.guia svg,.guia::before{animation:none}}
+@media(max-width:480px){.guia .btn{font-size:1rem}.guia .btn__inner{padding-inline:18px}}
