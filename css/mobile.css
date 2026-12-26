@@ -1,0 +1,37 @@
+/* Celular e telas estreitas: textos e botões centralizados */
+@media(max-width:800px){
+  .quem .txt,.agenda .txt,.beneficios .txt,.carteirinha .txt,.escada .cab,.momentos .topo,.mural .topo,.faq .w,.beneficios h3{text-align:center}
+  .lead,.quem p,.beneficios .txt p,.carteirinha .txt p,.mural h2,.escada .cab h2,.escada .cab p,.agenda p{margin-inline:auto!important}
+  .momentos .topo,.mural .topo{flex-direction:column;align-items:center}
+  .setas{justify-content:center}
+  .momentos .frase,.nota{text-align:center}
+  /* agenda: dia e horário juntos no centro */
+  .dias li{justify-content:center;gap:var(--e3)}
+  /* degraus */
+  .degrau{text-align:center;justify-items:center}
+  .degrau ul{list-style:none;padding:0}
+  /* beneficios: icone em cima do texto */
+  .beneficios li{flex-direction:column;align-items:center;gap:var(--e1);text-align:center}
+  .beneficios li>span{width:auto}
+  .carteirinha label,.carteirinha input{text-align:center}
+  /* galeria e depoimentos */
+  .trilho figcaption{text-align:center}
+  .fala{text-align:center;justify-items:center}
+  .quemfala{flex-direction:column}
+  /* perguntas: o sinal fica preso à direita para o texto centralizar de verdade */
+  .faq summary{position:relative;justify-content:center;padding-inline:32px}
+  .faq summary::after{position:absolute;right:0;top:20px}
+  .faq details p{margin-inline:auto}
+  footer .w{flex-direction:column;align-items:center;text-align:center}
+}
+/* Carrosséis: o cartão da vez para no meio da tela */
+@media(max-width:800px){
+  .trilho{--lado:calc((100vw - min(300px,72vw))/2);padding-inline:var(--lado);scroll-padding-inline:var(--lado)}
+  .falas{--lado:calc((100vw - min(384px,82vw))/2);padding-inline:var(--lado);scroll-padding-inline:var(--lado)}
+}
+/* A imagem da escada desce para o coração não ficar atrás do texto */
+@media(max-width:600px){
+  .escada .cena{height:540px}
+  .escada .cena img{top:auto;bottom:0;height:320px;object-position:72% 50%}
+  .escada .cena::after{inset:auto 0 0;height:160px}
+}
