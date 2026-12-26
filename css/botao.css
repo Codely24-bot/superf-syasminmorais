@@ -1,0 +1,61 @@
+/*
+From Uiverse.io by Spacious74 - https://uiverse.io/Spacious74/helpless-tiger-55
+MIT License, Copyright (c) Spacious74 (VishalS)
+*/
+/* Tokens do botão: as do original, com o azul da borda trocado pelo rosa do site */
+:root{
+  --btn-luz:#ffffff;--btn-base:#181b1b;--btn-brilho:#ffffff38;
+  --btn-ciano:#FF9CC2;--btn-azul:#FF2E7E80;--btn-aura:#FF2E7E2d;
+  --btn-miolo-1:#777777;--btn-miolo-2:#0f1111;--btn-reflexo-1:#FF9CC21a;--btn-reflexo-2:#FF2E7E11;
+}
+/* Mantém o brilho (z-index -1) atrás do botão, sem sumir sob o fundo da seção */
+:has(> .btn){isolation:isolate}
+.btn{
+  display:inline-block;cursor:pointer;font:700 1.4rem/1.2 var(--texto);text-align:center;text-decoration:none;white-space:nowrap;
+  border-radius:16px;border:none;padding:2px;position:relative;
+  background:radial-gradient(circle 80px at 80% -10%,var(--btn-luz),var(--btn-base));
+}
+.btn::after{
+  content:"";position:absolute;width:65%;height:60%;border-radius:120px;top:0;right:0;
+  box-shadow:0 0 20px var(--btn-brilho);z-index:-1;
+}
+.btn__blob1{
+  position:absolute;width:70px;height:100%;border-radius:16px;bottom:0;left:0;
+  background:radial-gradient(circle 60px at 0% 100%,var(--btn-ciano),var(--btn-azul),transparent);
+  box-shadow:-10px 10px 30px var(--btn-aura);
+}
+.btn__inner{
+  display:block;padding:14px 25px;border-radius:14px;color:var(--btn-luz);z-index:3;position:relative;
+  background:radial-gradient(circle 80px at 80% -50%,var(--btn-miolo-1),var(--btn-miolo-2));
+}
+.btn__inner::before{
+  content:"";width:100%;height:100%;left:0;top:0;border-radius:14px;position:absolute;
+  background:radial-gradient(circle 60px at 0% 100%,var(--btn-reflexo-1),var(--btn-reflexo-2),transparent);
+}
+/* Ajustes de tamanho por lugar */
+.btn:focus-visible{border-radius:16px}
+.nav .btn{font-size:1rem}.nav .btn__inner{padding:11px 20px}
+.degrau .btn{font-size:1.0625rem}
+@media(max-width:600px){
+  .btn{font-size:1.125rem}
+  .acoes .btn{font-size:.9375rem}.chega .btn__inner{padding-inline:8px}
+}
+
+/* Hover rosa (acréscimo do projeto, não faz parte do original) */
+:root{--rosa-claro:#FF9CC2;--rosa-aura:#FF2E7E73;--rosa-luz:#ffffff59;--rosa-luz-2:#ffffff1f}
+/* Registrar as cores permite que os gradientes mudem aos poucos */
+@property --btn-base{syntax:"<color>";inherits:true;initial-value:#181b1b}
+@property --btn-ciano{syntax:"<color>";inherits:true;initial-value:#FF9CC2}
+@property --btn-azul{syntax:"<color>";inherits:true;initial-value:#FF2E7E80}
+@property --btn-aura{syntax:"<color>";inherits:true;initial-value:#FF2E7E2d}
+@property --btn-miolo-1{syntax:"<color>";inherits:true;initial-value:#777777}
+@property --btn-miolo-2{syntax:"<color>";inherits:true;initial-value:#0f1111}
+@property --btn-reflexo-1{syntax:"<color>";inherits:true;initial-value:#FF9CC21a}
+@property --btn-reflexo-2{syntax:"<color>";inherits:true;initial-value:#FF2E7E11}
+.btn{transition:--btn-base .35s var(--curva),--btn-ciano .35s var(--curva),--btn-azul .35s var(--curva),--btn-aura .35s var(--curva),--btn-miolo-1 .35s var(--curva),--btn-miolo-2 .35s var(--curva),--btn-reflexo-1 .35s var(--curva),--btn-reflexo-2 .35s var(--curva)}
+.btn__inner{transition:color .35s var(--curva)}
+@media(hover:hover){.btn:hover{--btn-base:var(--magenta);--btn-ciano:var(--claro);--btn-azul:var(--magenta);--btn-aura:var(--rosa-aura);--btn-miolo-1:var(--rosa-claro);--btn-miolo-2:var(--magenta);--btn-reflexo-1:var(--rosa-luz);--btn-reflexo-2:var(--rosa-luz-2)}.btn:hover .btn__inner{color:var(--noite)}}
+/* Teclado e toque recebem o mesmo retorno */
+.btn:focus-visible,.btn:active{--btn-base:var(--magenta);--btn-ciano:var(--claro);--btn-azul:var(--magenta);--btn-aura:var(--rosa-aura);--btn-miolo-1:var(--rosa-claro);--btn-miolo-2:var(--magenta);--btn-reflexo-1:var(--rosa-luz);--btn-reflexo-2:var(--rosa-luz-2)}
+.btn:focus-visible .btn__inner,.btn:active .btn__inner{color:var(--noite)}
+@media(prefers-reduced-motion:reduce){.btn,.btn__inner{transition:none}}
